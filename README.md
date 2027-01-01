@@ -1,79 +1,53 @@
-# Nira Messenger (نسخه 0.8.0)
+# 💬 Nira Messenger
 
-## سرور
+### A Modern Messaging Experience
 
-بک‌اند پیام‌رسان: **NestJS + TypeScript + PostgreSQL + Socket.IO** (ثبت‌نام/ورود، پروفایل، جست‌وجو، گفتگوی مستقیم، گروه و کانال، مخاطبین، پیام لحظه‌ای، پاسخ/ویرایش/حذف، تحویل‌شده/خوانده‌شده، آنلاین/آخرین بازدید).
-سایت `nira.cu.ma` به این پروژه ربطی نداره و دست نمی‌خوره.
+نیرا یک پیام‌رسان مدرن اندرویدی است که با هدف ارائه تجربه‌ای روان، طراحی زیبا و ارتباطی ساده و کاربردی توسعه داده شده است.
 
-## ساختار
-```
-nira-messenger/
-  app/                    اپ اندروید (Flutter)  |  .github/workflows/app-android.yml  ساخت APK
-  server/src/...          کد سرور      |  server/test/e2e-*.js       تست‌های خودکار
-  Dockerfile, docker-compose.yml, render.yaml
-  .github/workflows/server-ci.yml     ساخت و تست خودکار روی GitHub
-  docs/API.md             مستندات API (برای ساخت اپ)
-  PROJECT_STATE.md        وضعیت پروژه (به Claude بده تا ادامه بدیم)
-```
+Nira is a modern Android messaging application focused on delivering a smooth communication experience through a clean interface and practical features.
 
-## راه‌اندازی بدون نصب چیزی روی ویندوز ۷ (همه‌چیز آنلاین)
-### ۱) GitHub — ساخت و تست خودکار
-1. توی github.com حساب بساز و یک **Repository** بساز: اسم `nira-messenger`، گزینه‌ی **Private**.
-2. صفحه‌ی ریپو → **uploading an existing file** → کل محتوای این پوشه رو بکش و رها کن (پوشه‌های `server`, `docs`, `.github` و فایل‌های بیرونی) → **Commit changes**.
-   - آپلود وب هر بار حداکثر ۱۰۰ فایل می‌پذیرد؛ پوشه‌ی `app` را جداگانه آپلود کن.
-   - اگه پوشه‌ی `.github` آپلود نشد (مخفیه): **Add file → Create new file** → توی اسم فایل بنویس `.github/workflows/server-ci.yml` و محتوای همون فایل رو paste کن.
-3. تب **Actions** → آخرین اجرا باید ✅ سبز بشه (حدود ۲ تا ۴ دقیقه). این یعنی کد ساخته شد و تست کامل (ثبت‌نام تا پیام لحظه‌ای، و حریم خصوصی کانال) با یک دیتابیس واقعی موفق بود.
-4. اگه ❌ قرمز شد: روی اجرا کلیک کن → مرحله‌ی قرمز → متن خطا (یا عکسش) رو برای Claude بفرست.
+## ✨ Highlights
 
-### ۲) دیتابیس رایگان — Neon
-1. neon.com → ثبت‌نام (بدون کارت) → **Create project** (Region: Europe/Frankfurt).
-2. **Connection string** رو کپی کن. نکته: گزینه‌ی **Connection pooling** رو **خاموش** کن (آدرس مستقیم، بدون `-pooler`). شبیه: `postgresql://user:pass@ep-xxx.eu-central-1.aws.neon.tech/neondb?sslmode=require`
+- 🎨 Modern and customizable UI
+- 🌙 Light, Dark and System themes
+- 🌍 Persian and English support
+- 📅 Persian calendar support
+- 🎙️ Voice messaging
+- 📢 Groups and channels
+- 📡 Real-time communication
+- 🔐 Account and session management
 
-### ۳) سرور رایگان — Render
-1. render.com → ثبت‌نام با GitHub → **New → Blueprint** → ریپو `nira-messenger` → Apply.
-2. مقدار **DATABASE_URL** رو (آدرس Neon) وارد کن. `JWT_SECRET` خودکار ساخته می‌شه.
-3. بعد از ۵ تا ۱۰ دقیقه: `https://<اسم>.onrender.com/health/db` رو باز کن؛ باید `{"ok":true,"db":true,...}` ببینی. اون آدرس، «آدرس سرور» اپه.
+## 🛠️ Built With
 
-### محدودیت‌های پلن رایگان (مهم)
-- Render بعد از ۱۵ دقیقه بی‌کاری **می‌خوابه**؛ اولین درخواست بعدش ۳۰ تا ۶۰ ثانیه طول می‌کشه. برای توسعه و تست خوبه، **برای کاربر واقعی نه** (اتصال لحظه‌ای قطع می‌شه و اعلان نمی‌رسه). بعداً پلن همیشه‌روشن (حدود ماهی ۷ تا ۱۲ دلار) یا VPS.
-- Neon: ۱ گیگ فضا و ۱۰۰ ساعت محاسبه در ماه؛ بعد از ۵ دقیقه بی‌کاری خودش می‌خوابه. **پینگ دوره‌ای با `/health/db` نزن** (ساعت‌های رایگان تموم می‌شه). `/health` سبکه و دیتابیس رو بیدار نمی‌کنه.
-- من نمی‌تونم تأیید کنم که این سرویس‌ها ثبت‌نام از IP ایران رو قبول می‌کنن؛ اگه نشد با VPN یا از طریق دوست.
+- Flutter & Dart
+- NestJS & TypeScript
+- PostgreSQL
+- Socket.IO
 
-## اجرای محلی (فقط اگه Docker داری)
-`docker compose up --build` → سرور روی `http://localhost:3000`. تست (فقط روی سرور محلی): Node 24 لازم است. `cd server && npm ci && npm run build && npm run smoke` (سرور تست را با `REFRESH_GRACE_SEC=1` اجرا کن). تست ارتقای دیتابیس: `npm run test:migration` با `MIGRATION_DATABASE_URL` خالی.
+## 📦 Installation
 
-## امنیت
-رمزها با scrypt هش می‌شن، توکن refresh فقط به‌صورت هش ذخیره و با هر استفاده عوض می‌شه، هر دستگاه نشست مستقل و قابل ابطال دارد، گواهی TLS دیتابیس بررسی می‌شود، همه‌ی ورودی‌ها اعتبارسنجی می‌شن، محدودیت نرخ فعاله و همه‌ی کوئری‌ها پارامتری‌اند. پیام‌ها هنوز رمزنگاری سرتاسری **ندارن** (تصمیم نسخه‌ی ۱).
-هیچ‌وقت `.env`، رمز دیتابیس یا `JWT_SECRET` رو توی GitHub یا چت نذار.
+1. Visit the [Releases](https://github.com/Amirreza3353/Nira-APK/releases) page.
+2. Download the latest APK.
+3. Install and launch Nira Messenger.
+
+## 🚧 Development
+
+Nira Messenger is actively evolving. Improvements to performance, stability, design, and functionality are part of its ongoing development.
+
+## 🤝 Feedback
+
+Found a bug or have a suggestion? Open an issue in the repository.
+
+## 🌐 Links
+
+- **Website:** https://nira.cu.ma
+- **GitHub:** https://github.com/Amirreza3353/Nira-APK
 
 ---
-# اپ اندروید (مرحله ۳ و ۴)
 
-اپ Flutter در پوشه‌ی `app/` است. روی ویندوز ۷ چیزی نصب نمی‌کنی؛ **APK رو GitHub می‌سازه**.
-
-## ساخت و نصب APK
-1. فایل‌های جدید (`app/`، `.github/workflows/app-android.yml`، و فایل‌های به‌روز `README.md`، `PROJECT_STATE.md`، `.gitignore`) رو توی **همون ریپوی قبلی** آپلود کن (Add file ← Upload files).
-2. تب **Actions** ← اجرای **android-apk** (حدود ۶ تا ۱۰ دقیقه) ← باید ✅ بشه. اگه ❌ شد: مرحله‌ی قرمز ← متن خطا رو برای Claude بفرست.
-3. APK رو بگیر:
-   - صفحه‌ی ریپو ← بخش **Releases** ← آخرین مورد ← فایل `app-release.apk` (از خود گوشی هم می‌شه، با ورود به حساب GitHub)، یا
-   - داخل همون اجرا ← **Artifacts** ← `nira-messenger-apk`.
-4. روی گوشی نصبش کن (اگه پرسید «نصب از منابع ناشناس» رو برای مرورگر/فایل‌منیجر مجاز کن). حداقل اندروید ۶.
-5. اپ به `https://nira-server-1btk.onrender.com` وصل می‌شه (هنگام ساخت با `--dart-define=NIRA_SERVER=…` قابل تغییره).
-6. برای به‌روزرسانی بدون پاک شدن داده، secretهای امضا (`NIRA_KEYSTORE_B64` و `NIRA_KEYSTORE_PASSWORD`) باید تنظیم باشند.
-
-## تست چت
-برای دیدن پیام لحظه‌ای دو حساب لازمه: روی دو گوشی (یا گوشی خودت و گوشی یک دوست) دو حساب جدا بساز، یکی دیگه‌ی رو جست‌وجو کن و گفتگو رو شروع کن.
-اولین اتصال بعد از بی‌کاری تا یک دقیقه طول می‌کشه (سرور رایگان می‌خوابه).
-
-## امکانات این نسخه
-- ثبت‌نام/ورود، پروفایل (عکس، بیو، رنگ و نشان)، جست‌وجوی کاربران، مخاطبین
-- مدیریت اعضا (حذف، بن، مجوز مدیر، انتقال مالکیت، محدودیت ارسال)، گروه/کانال عمومی با شناسه و لینک دعوت
-- واکنش با همه‌ی ایموجی‌ها
-- گفتگوی خصوصی، گروه، کانال، پیام‌های ذخیره‌شده، بایگانی و سنجاق
-- پاسخ (با کشیدن)، ویرایش، حذف، کپی، پیام صوتی، تیک ارسال/تحویل/خوانده‌شدن، «در حال نوشتن»
-- آفلاین: نمایش گفتگوها و پیام‌های ذخیره‌شده و صف ارسال
-- اعلان و اتصال در پس‌زمینه
-- ظاهر: ۴ رنگ، روشن/تاریک/سیستم، فارسی و انگلیسی، تنظیم انیمیشن و سرعت، وزیرمتن
-- امنیت: قفل برنامه، پنهان کردن آخرین بازدید، مدیریت نشست‌ها، حریم خصوصی اعضای کانال
-
-**هنوز نیست:** ارسال عکس/فایل، تماس، رمزنگاری سرتاسری.
+<p align="center">
+  <strong>Nira Messenger</strong><br>
+  Connecting People, Simplifying Communication.
+  <br><br>
+  Built with ❤️
+</p>
